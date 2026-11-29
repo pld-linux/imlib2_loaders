@@ -20,7 +20,7 @@ BuildRequires:	libtool >= 2:2
 BuildRequires:	pkgconfig
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-Requires:	imlib2 >= 1.10.0
+Requires:	imlib2%{?_isa} >= 1.10.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -63,6 +63,6 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc AUTHORS COPYING COPYING-PLAIN README
 %if %{with eet}
-%attr(755,root,root) %{_libdir}/imlib2/loaders/eet.so
+%{_libdir}/imlib2/loaders/eet.so
 %endif
-%attr(755,root,root) %{_libdir}/imlib2/loaders/xcf.so
+%{_libdir}/imlib2/loaders/xcf.so
